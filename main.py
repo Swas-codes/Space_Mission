@@ -1,7 +1,5 @@
 import pandas as pd
 import matplotlib.pyplot as plt
-
-
 df = pd.read_csv("data/spaceMissions.csv")
 
 # Basic analysis of the dataset
@@ -11,7 +9,10 @@ df = pd.read_csv("data/spaceMissions.csv")
 #print(df.columns)
 #print(df.info())
 
+
 # 1. General statistics (dashboard cards)
+
+
 # The most expensive space mission details
 expensive_mission = df.loc[df["Cost_Million"].idxmax()]
 #print(expensive_mission)
@@ -39,6 +40,8 @@ success_rate = (successful_rate/total_missions)*100
 
 
 # 2. Agency analysis
+
+
 # Space Agencies present in our dataset and how many missions 
 # done by each agency.
 agencies = df["Agency"].value_counts()
@@ -64,8 +67,8 @@ plt.show()
 # Most active agency	        
 most_active_agency = agencies.idxmax()
 active_numberOf_missions = agencies.max()
-print("Most Active Agency:", most_active_agency)
-print("Total Missions:", active_numberOf_missions)
+#print("Most Active Agency:", most_active_agency)
+#print("Total Missions:", active_numberOf_missions)
 
 # The success rate per agency
 agency_success_rate = (
@@ -79,3 +82,17 @@ plt.title("Success Rate per Agency")
 plt.xlabel("Space Agencies")
 plt.ylabel("Success Rate (%)")
 plt.show()
+
+
+# 3. Mission analysis
+
+
+# Most expensive mission of all
+expensive_mission_ofAll = df["Cost_Million"].max()
+expensive_mission_name = agencies.idxmax()
+print("Most Expensive Mission:",expensive_mission_name,"-",expensive_mission_ofAll)
+
+# least expensive mission of all
+least_expensive_ofAll = df["Cost_Million"].min()
+least_expensive_name = agencies.idxmin()
+print("Least Expensive Mission:",least_expensive_name,"-",least_expensive_ofAll)
