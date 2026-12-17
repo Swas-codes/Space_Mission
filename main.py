@@ -1,5 +1,7 @@
+import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+
 df = pd.read_csv("data/spaceMissions.csv")
 
 # Basic analysis of the dataset
@@ -96,3 +98,88 @@ print("Most Expensive Mission:",expensive_mission_name,"-",expensive_mission_ofA
 least_expensive_ofAll = df["Cost_Million"].min()
 least_expensive_name = agencies.idxmin()
 print("Least Expensive Mission:",least_expensive_name,"-",least_expensive_ofAll)
+
+# Calculate Successful vs Unsuccessful missions.
+mission_results = df["Success"].value_counts()
+colors = ["blue","red"]
+#print(mission_results)
+plt.pie(mission_results.values,
+        labels=mission_results.index,
+        autopct="%1.1f%%",
+        colors=colors)
+plt.title("Mission Success Distribution")
+plt.show()
+
+# The Average Duration of Missions
+avg_days = df["Duration_Days"].mean()
+#print(avg_days)
+longest_duration = df.loc[df["Duration_Days"].idxmax()]
+print(longest_duration["Mission"])
+print(longest_duration["Duration_Days"])
+
+shortest_duration = df.loc[df["Duration_Days"].idxmin()]
+print(shortest_duration["Mission"])
+print(shortest_duration["Duration_Days"])
+
+agency_avg_duration = df.groupby("Agency")["Duration_Days"].mean()
+#print(agency_avg_duration)
+plt.bar(agency_avg_duration.index,agency_avg_duration.values)
+plt.title("Average Mission Duration per Agency")
+plt.xlabel("Agencies")
+plt.ylabel("Average Duration Days")
+plt.show()
+
+
+# 4. Time-based analysis
+
+
+# Missions launched per year
+launched_missions = df["Launch_Year"].value_counts().sort_index()
+plt.plot(launched_missions.index,launched_missions.values, marker="o")
+plt.title("Missions Launched per Year")
+plt.xlabel("Launch Year")
+plt.ylabel("Number of Missions")
+plt.show()
+
+# Missions launched per decade
+df["Decade"] = (df["Launch_Year"] // 10) * 10
+missions_per_decade = df["Decade"].value_counts().sort_index()
+#print(missions_per_decade)
+plt.bar(missions_per_decade.index,missions_per_decade.values,width=6)
+plt.title("Missions launched per decade")
+plt.xlabel("Decade")
+plt.ylabel("Number of Missions")
+plt.show()
+
+# Average cost over the years
+avg_cost_per_year = df.groupby("Launch_Year")["Cost_Million"].mean()
+#print(avg_cost_per_year)
+plt.plot(avg_cost_per_year.index,avg_cost_per_year.values,marker="o")
+plt.title("Average cost over the years")
+plt.xlabel("Years")
+plt.ylabel("Average Cost")
+plt.show()
+
+
+# 5. Numerical analysis (NumPy)
+
+
+# Mean mission cost
+mean_cost = np.mean(df["Cost_Million"])
+#print(mean_cost)
+
+# Median mission cost
+median_cost = np.median(df["Cost_Million"])
+#print(median_cost)
+
+# Standard deviation cost - It measures how spread out the mission costs are from their average.
+std_cost = np.std(df["Cost_Million"])
+#print(std_cost)
+
+# Cost range - It calculates the difference between the highest and lowest costs.
+cost_range = np.ptp(df["Cost_Million"])  
+#print(cost_range)
+
+# Identify above-average costs — Boolean filtering
+above_average = df[df["Cost_Million"] > mean_cost]
+#print(above_average)
