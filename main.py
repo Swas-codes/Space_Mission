@@ -31,7 +31,7 @@ total_missions = len(df)
 lowest_cost = df["Cost_Million"].min()
 #print(lowest_cost)
 
-# Total no of agencies
+# Total no of agencies          # Example Output: NASA ISRO USSR (Returns only the names)
 total_agencies = df["Agency"].nunique()
 #print(total_agencies)
 
@@ -46,7 +46,7 @@ success_rate = (successful_rate/total_missions)*100
 
 # Space Agencies present in our dataset and how many missions 
 # done by each agency.
-agencies = df["Agency"].value_counts()
+agencies = df["Agency"].value_counts()        # example : NASA 33, ISRO 24
 #print(agencies)
 missions_per_agency = plt.bar(agencies.index,agencies.values)
 plt.title("Number of Missions per Agency")
