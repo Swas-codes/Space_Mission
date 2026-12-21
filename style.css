@@ -1,0 +1,42 @@
+/* Main dashboard background */
+.stApp {
+    background-color: #080D20;
+}
+/* Main content spacing */
+.block-container {
+    padding-top: 4rem;
+    padding-bottom: 3rem;
+    max-width: 1400px;
+}
+/* Page headings */
+h1, h2, h3 {
+    color: #FFFFFF;
+}
+/* General text */
+p {
+    color: #C5CEE3;
+}
+/* Horizontal dividers */
+hr {
+    border-color: #303B60;
+}
+/* Metric card styling */
+[data-testid="stMetric"] {
+    background: linear-gradient(
+        145deg,
+        #151D38,
+        #20204A
+    );
+    border: 1px solid #55458F;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(80, 60, 180, 0.12);
+}
+/* Metric labels */
+[data-testid="stMetricLabel"] {
+    color: #B9C8E8;
+}
+/* Metric values */
+[data-testid="stMetricValue"] {
+    color: #FFFFFF;
+}

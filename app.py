@@ -1,6 +1,11 @@
 import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
+with open("style.css") as f:
+    st.markdown(
+        f"<style>{f.read()}</style>",
+        unsafe_allow_html=True
+    )
 
 st.set_page_config(
     page_title="Space Mission Explorer",
@@ -10,11 +15,15 @@ st.set_page_config(
 
 df = pd.read_csv("data/spaceMissions.csv")
 
-st.write("Welcome to my Space Mission Dashboard!")
+st.write("Explore space missions, compare agencies,"
+         "and discover trends across decades.")
 page = st.sidebar.radio(
     "Navigate",
-    ["Overview", "Agency Analysis", "Mission Analysis",
-     "Time Analysis", "Dataset"]
+    ["Mission Overview",
+     "Agency Insights",
+     "Mission Analysis",
+     "Launch Timeline",
+     "Mission Database"]
 )
 st.sidebar.title("Filters")
 selected_agency = st.sidebar.selectbox(
@@ -26,26 +35,50 @@ if selected_agency == "All":
 else:
     filtered_df = df[df["Agency"] == selected_agency]
 
-if page == "Overview":
-    st.markdown("### Mission Statistics")
-    st.subheader("Overview")
+if page == "Mission Overview":
+    st.markdown("### Mission Statistics at a Glance.")
 
-    col1, col2, col3 = st.columns(3)
+    col1, col2, col3, col4= st.columns(4)
     st.caption("A quick summary of the selected Space Agency's Missions.")
-    col1.metric("Total Missions", len(filtered_df))
-    col2.metric("Total Agencies", filtered_df["Agency"].nunique())
+    col1.metric("Total Missions", len(filtered_df),border=True)
+    col2.metric("Total Agencies", filtered_df["Agency"].nunique(),border=True)
     col3.metric(
         "Average Cost (Million)",
-        round(filtered_df["Cost_Million"].mean(), 2)
+        round(filtered_df["Cost_Million"].mean(), 2),
+        border= True
     )
+    success_rate = (filtered_df["Success"] == "Yes").mean()*100
+    col4.metric("Success Rate",
+                f"{success_rate:.1f}%",
+                border=True)
+    st.divider()
+    left_col, right_col = st.columns([1, 1])
+    with left_col:
+     st.subheader("Mission Success Distribution")
+     success_counts = filtered_df["Success"].value_counts()
+     fig, ax = plt.subplots(figsize=(3, 3))
+     ax.pie(
+        success_counts,
+        labels=success_counts.index,
+        autopct="%1.1f%%",
+        startangle=90,
+        colors=["#8254E8", "#398BFF"],
+        wedgeprops={"width": 0.36, "edgecolor": "#080D20"},
+        textprops={"color": "white"}
+    )
+    fig.patch.set_facecolor("#080D20")
+    ax.set_facecolor("#080D20")
 
-elif page == "Dataset":
+    st.pyplot(fig,use_container_width=False)
+    plt.close(fig)
+    
+elif page == "Mission Database":
    st.caption("Explore the complete dataset containing all recorded space missions.")
    st.dataframe(df, use_container_width=True)
    st.caption("This table updates according to the selected space agency.")
    st.dataframe(filtered_df, use_container_width=True)
 
-elif page == "Agency Analysis":
+elif page == "Agency Insights":
     st.markdown("### Agency Intelligence")
     most_active_agency = filtered_df["Agency"].value_counts().idxmax()
     st.subheader("Most Active Space Agency")
