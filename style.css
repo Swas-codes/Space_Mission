@@ -21,33 +21,133 @@ hr {
     border-color: #303B60;
 }
 .description-box {
-    background: linear-gradient(145deg, #151D38, #20204A);
+    position: relative;
+    overflow: hidden;
+    background: #10172F;
+    border: none;
+    border-radius: 4px;
+    border-top: 1px solid #8254E8;
+    border-bottom: 1px solid #29345A;
+    padding: 25px 30px;
+    margin-bottom: 25px;
+}
+.hero-tag {
+    color: #A78BFA;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+.hero-description {
+    color: #E4E9F8;
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    line-height: 1.6;
+}
+.hero-banner {
+    background: linear-gradient(
+        120deg,
+        #151D38,
+        #1B2144,
+        #24204D
+    );
     border: 1px solid #55458F;
     border-radius: 14px;
-    padding: 16px 20px;
+    padding: 30px 34px;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+.hero-tag {
+    color: #A78BFA;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+}
+.hero-title {
+    color: #FFFFFF;
+    font-size: 32px;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+    margin-bottom: 10px;
+}
+.hero-description {
     color: #C5CEE3;
-    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 1.7;
+}
+.hero-line {
+    width: 55px;
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        #8254E8,
+        #398BFF
+    );
+    border-radius: 5px;
+    margin-top: 22px;
 }
 .section-heading {
     color: #FFFFFF;
-    font-size: 21px;
     font-weight: 600;
     padding-bottom: 10px;
     padding-top: 10px;
     padding-left: 10px;
     border-left:5px solid #8254E8;
-    margin: 10px 0 20px 0;
+    margin: 10px 0 40px 0;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     font-size: 1.9rem;
     color: #7e828d;
 }
 .custom-subheader {
-    color: #FFFFFF !important;
+    color: #c4c1c1 !important;
     font-weight: 600 !important;
     letter-spacing: 0.3px;
     margin-bottom: 18px;
-    font-size: 1.8rem !important;
-    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.3rem !important;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+/* Cosmic Quote Card */
+.quote-card {
+    background: linear-gradient(145deg, #151D38, #20204A);
+    border: 1px solid #55458F;
+    border-radius: 14px;
+    padding: 50px;
+    min-height: 220px;
+    max-width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+.quote-symbol {
+    color: #A78BFA;
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+.quote-text {
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.6;
+    font-style: italic;
+    margin-bottom: 18px;
+}
+.quote-author {
+    color: #A78BFA;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: right;
+}
+.quote-footer {
+    color: #8998BC;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    margin-top: 20px;
+    text-align: center;
 }
 /* Metric card styling */
 [data-testid="stMetric"] {

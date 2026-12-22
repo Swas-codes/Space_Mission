@@ -14,9 +14,12 @@ st.set_page_config(
 )
 
 df = pd.read_csv("data/spaceMissions.csv")
-
-st.write("""<div class="description-box">Explore space missions, compare agencies,
-         and discover trends across decades.""",unsafe_allow_html=True)
+st.markdown("""<div class="hero-banner">
+<div class="hero-tag">✦ MISSION CONTROL · DATA OVERVIEW</div>
+<div class="hero-title">Beyond the Known Universe.</div>
+<div class="hero-description">Explore space missions, compare agencies, and uncover
+    discoveries across decades.</div>
+<div class="hero-line"></div></div>""", unsafe_allow_html=True)
 page = st.sidebar.radio(
     "Explore",
     ["Mission Overview",
@@ -53,34 +56,54 @@ if page == "Mission Overview":
                 f"{success_rate:.1f}%",
                 border=True)
     st.divider()
-    left_col, right_col = st.columns([1, 1])
+
+    left_col, right_col = st.columns(2, gap="small")
     with left_col:
-      st.markdown('<p class="custom-subheader">Mission Success Distribution</p>',unsafe_allow_html=True)
-    success_counts = filtered_df["Success"].value_counts()
-    fig, ax = plt.subplots(figsize=(3, 3))
-    ax.pie(
-        success_counts.values,
+      st.markdown(
+        '<p class="custom-subheader">Mission Success Distribution</p>',
+        unsafe_allow_html=True
+      )
+      success_counts = filtered_df["Success"].value_counts()
+      fig, ax = plt.subplots(figsize=(3, 2.5))
+      ax.pie(success_counts.values,
         labels=success_counts.index,
         autopct="%1.1f%%",
-colors=["#8254E8", "#398BFF"],
-    startangle=90,
-    textprops={
-        "color": "white",
-        "fontsize": 10,
-        "fontweight": "bold"
-    },
-    wedgeprops={
-        "edgecolor": "#151D38",
-        "linewidth": 2
-    }
-)
-    fig.patch.set_facecolor("#151D38")
-    ax.set_facecolor("#151D38")
-
-
-    st.pyplot(fig,width='content')
-    plt.close(fig)
+        colors=[
+            "#8254E8" if x == "Yes" else "#398BFF"
+            for x in success_counts.index
+        ],
+        startangle=90,
+        textprops={
+            "color": "white",
+            "fontsize": 10,
+            "fontweight": "bold"
+        },
+        wedgeprops={
+            "edgecolor": "#151D38",
+            "linewidth": 2
+        }
+    )
+      fig.patch.set_facecolor("#151D38")
+      ax.set_facecolor("#151D38")
+      fig.tight_layout()
+      st.pyplot(fig, width="stretch")
+      plt.close(fig)
     
+    with right_col:
+      st.markdown('<p class="custom-subheader">Cosmic Inspiration</p>',
+      unsafe_allow_html=True
+    )
+      st.markdown("""<div class="quote-card">
+        <div class="quote-symbol">✦</div>
+        <p class="quote-text">
+            "Somewhere, something incredible is waiting to be known."
+        </p>
+        <div class="quote-author">— Carl Sagan</div>
+        <div class="quote-footer">
+            KEEP EXPLORING. KEEP DISCOVERING.
+        </div>
+    </div>""", unsafe_allow_html=True)
+
 elif page == "Mission Database":
    st.markdown("""<div class="section-heading">Data insights""",unsafe_allow_html=True)
    st.caption("Explore the complete dataset containing all recorded space missions.")
