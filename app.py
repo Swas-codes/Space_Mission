@@ -14,6 +14,8 @@ st.set_page_config(
 )
 
 df = pd.read_csv("data/spaceMissions.csv")
+df["Decade"] = (df["Launch_Year"] // 10) * 10
+
 st.markdown("""<div class="hero-banner">
 <div class="hero-tag">✦ MISSION CONTROL · DATA OVERVIEW</div>
 <div class="hero-title">Beyond the Known Universe.</div>
@@ -184,12 +186,13 @@ elif page == "Mission Analysis":
     st.write("Shortest Mission Duration:", shortest_mission["Duration_Days"], "days")
 
 else:
-    st.markdown("""<div class="section-heading">Missions Launched per Year""",unsafe_allow_html=True)
+    st.markdown("""<div class="section-heading">Cosmic Chronology""",unsafe_allow_html=True)
+
+    st.markdown("""<p class="custom-subheader">Missions Launched per Year</p>""",unsafe_allow_html=True)
     missions_per_year = filtered_df["Launch_Year"].value_counts().sort_index()
     st.line_chart(missions_per_year)
 
     st.markdown('<p class="custom-subheader">Missions Launched per Decade</p>',unsafe_allow_html=True)
-    df["Decade"] = (df["Launch_Year"] // 10) * 10
     missions_per_decade = filtered_df["Decade"].value_counts().sort_index()
     st.bar_chart(missions_per_decade)
 
